@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4eafa">
+<title>SENADA | Panduan Indikator Kesegaran Pangan</title>
+<style>
+:root{
+ --ink:#40354d;--muted:#786d82;--purple:#9272b5;--purple-dark:#70518f;
+ --lav:#f2eafa;--pink:#f8e3eb;--mint:#e4f2e8;--cream:#fff7e8;
+ --blue:#e4eefb;--line:#eee5f3;--white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fcf9fd;color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif;line-height:1.65}
+header{position:relative;overflow:hidden;text-align:center;padding:48px 20px 65px;background:linear-gradient(135deg,#f2eafa,#fcecf1 58%,#edf6ee)}
+header:before,header:after{content:"";position:absolute;border-radius:50%;background:#fff8;pointer-events:none}
+header:before{width:190px;height:190px;left:-65px;top:-75px}
+header:after{width:150px;height:150px;right:-45px;bottom:-60px}
+.brand-icon{font-size:2.7rem;display:block;filter:drop-shadow(0 5px 4px #9272b533)}
+.eyebrow{display:inline-block;background:#ffffffb8;color:var(--purple-dark);padding:5px 14px;border-radius:30px;font-size:.78rem;font-weight:bold;letter-spacing:.12em}
+h1{font-size:clamp(2.6rem,9vw,4.2rem);letter-spacing:.16em;color:var(--purple-dark);margin:5px 0 0}
+header p{max-width:650px;margin:7px auto 0;color:#685b75}
+main{max-width:960px;margin:-28px auto 45px;padding:0 17px;position:relative}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:23px;padding:24px;margin:17px 0;box-shadow:0 8px 25px #70518f0c}
+.intro{background:linear-gradient(120deg,#fff,#f8f1fc)}
+h2{color:var(--purple-dark);font-size:1.4rem;margin:0 0 10px}
+h3{font-size:1.02rem;margin:3px 0 5px}
+p{margin:8px 0}
+.pill{display:inline-block;background:var(--lav);color:var(--purple-dark);border-radius:30px;padding:4px 12px;font-size:.8rem;font-weight:bold}
+.small{font-size:.9rem;color:var(--muted)}
+.color-layout{display:grid;grid-template-columns: minmax(0,1fr) minmax(260px,1.2fr);gap:22px;align-items:start;margin-top:18px}
+.palette{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;justify-items:center}
+.color-option{border:0;background:transparent;cursor:pointer;padding:5px 2px;color:var(--ink);font:inherit;text-align:center;border-radius:15px;width:100%;transition:.2s}
+.color-option:hover,.color-option:focus-visible{background:#faf6fc;outline:2px solid #d9c7e9}
+.dot{display:block;width:68px;height:68px;border-radius:50%;margin:0 auto 7px;border:5px solid white;box-shadow:0 3px 12px #51445c20,0 0 0 1px #e9e0ee}
+.dot-pink{background:#e89ab2}.dot-purple{background:#a98ac7}.dot-blue{background:#91b4df}
+.dot-green{background:#94c9a3}.dot-yellow{background:#ead58a}
+.color-option[aria-pressed="true"] .dot{box-shadow:0 0 0 3px var(--purple),0 4px 13px #51445c22}
+.color-option strong{display:block;font-size:.86rem}
+.detail{background:#faf7fc;border:1px solid var(--line);border-radius:18px;padding:19px;min-height:235px}
+.detail-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.detail-dot{width:43px;height:43px;border-radius:50%;flex:none;border:4px solid white;box-shadow:0 0 0 1px #e9e0ee}
+.detail .range{display:inline-block;background:white;border-radius:30px;padding:4px 11px;color:var(--purple-dark);font-weight:bold;font-size:.85rem;margin:5px 0}
+.detail p{font-size:.94rem}
+.hint{font-size:.82rem;color:var(--muted);margin-top:10px}
+.note{border-radius:13px;padding:14px 16px;margin-top:15px;font-size:.91rem}
+.note-warm{background:var(--cream);border-left:4px solid #e5c36f}
+.note-green{background:var(--mint);border-left:4px solid #8cbd9a}
+.steps{display:grid;gap:14px;margin-top:14px}
+.step{display:flex;gap:13px;align-items:flex-start}
+.step-no{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--lav);color:var(--purple-dark);font-weight:bold;flex:none}
+.step p{margin:2px 0;color:var(--muted);font-size:.94rem}
+.action-list{display:grid;gap:10px;margin-top:14px}
+.action{padding:13px 15px;border-radius:13px;background:#faf7fc}
+.action strong{color:var(--purple-dark)}
+.contact{display:inline-flex;align-items:center;gap:9px;background:#dff1e5;color:#286744;text-decoration:none;font-weight:bold;padding:12px 18px;border-radius:30px;margin-top:8px;transition:.2s}
+.contact:hover{background:#cce8d5}
+footer{text-align:center;color:var(--muted);font-size:.83rem;padding:18px 15px 28px}
+@media(max-width:650px){.color-layout{grid-template-columns:1fr}.detail{min-height:0}.panel{padding:19px}.dot{width:60px;height:60px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand-icon" aria-hidden="true">🍠</span>
+  <span class="eyebrow">PANDUAN PENGGUNA</span>
+  <h1>SENADA</h1>
+  <p>Stiker indikator berbasis antosianin ubi ungu untuk membantu mengamati perubahan kondisi kesegaran ikan.</p>
+</header>
+
+<main>
+<section class="panel intro">
+  <span class="pill">🍃 Kenali · Amati · Periksa</span>
+  <p><strong>SENADA</strong> memanfaatkan pigmen antosianin dari ubi ungu yang peka terhadap perubahan pH. Ketika lingkungan di sekitar kemasan berubah, warna indikator dapat ikut berubah dan memberikan tanda awal untuk membantu pemantauan kondisi pangan.</p>
+</section>
+
+<section class="panel">
+  <h2>🎨 Kenali arti warna SENADA</h2>
+  <p class="small">Tekan salah satu lingkaran warna untuk melihat hasil pH yang kamu amati saat pengujian, artinya, dan langkah yang disarankan.</p>
+  <div class="color-layout">
+    <div class="palette" role="group" aria-label="Pilih warna indikator">
+      <button class="color-option" data-color="pink" aria-pressed="false"><span class="dot dot-pink"></span><strong>Merah muda</strong></button>
+      <button class="color-option" data-color="purple" aria-pressed="true"><span class="dot dot-purple"></span><strong>Ungu</strong></button>
+      <button class="color-option" data-color="green" aria-pressed="false"><span class="dot dot-green"></span><strong>Hijau</strong></button>
+    </div>
+    <div class="detail" aria-live="polite" id="colorDetail">
+      <div class="detail-head"><span class="detail-dot dot-purple" id="detailDot"></span><div><span class="pill" id="detailLabel">WARNA UNGU</span><h3 id="detailTitle">Warna pada pengujian pH 7</h3></div></div>
+      <span class="range" id="detailRange">Hasil pengamatan: pH 7</span>
+      <p id="detailMeaning">Pada pengujian awal SENADA, warna ungu terlihat pada larutan dengan pH 7.</p>
+      <p><strong>Yang perlu dilakukan:</strong> <span id="detailAction">Gunakan sebagai warna pembanding saat pemantauan. Tetap simpan ikan dalam kondisi dingin dan periksa kondisinya.</span></p>
+      <div class="hint">Pilih lingkaran warna lain untuk melihat keterangannya.</div>
+    </div>
+  </div>
+  <div class="note note-warm"><strong>Catatan hasil uji:</strong> Pada pengujian awal yang dilakukan, SENADA menghasilkan tiga warna: merah muda pada pH 5, ungu pada pH 7, dan hijau pada pH 9. Hasil ini merupakan pengamatan pada larutan uji, sehingga belum dapat langsung dianggap sebagai batas kesegaran ikan nila.</div>
+  <div class="note note-warm"><strong>Catatan:</strong> Rentang pH dan warna di atas merupakan acuan awal respons antosianin, bukan batas kesegaran ikan yang telah tervalidasi. Hasil dapat dipengaruhi formulasi stiker, pencahayaan, suhu, dan kondisi kemasan.</div>
+</section>
+
+<section class="panel">
+  <h2>🍃 Bagaimana SENADA bekerja?</h2>
+  <p>SENADA memanfaatkan antosianin ubi ungu yang dapat mengalami perubahan warna ketika kondisi pH berubah. Pada pengujian awal formulasi SENADA, tiga warna yang teramati adalah merah muda, ungu, dan hijau.</p>
+  <p class="small">Hasil pengamatan: pH 5 menghasilkan merah muda, pH 7 menghasilkan ungu, dan pH 9 menghasilkan hijau.</p>
+</section>
+
+<section class="panel">
+  <h2>🐟 Cara menggunakan SENADA</h2>
+  <div class="steps">
+    <div class="step"><span class="step-no">1</span><div><strong>Siapkan kemasan ikan</strong><p>Masukkan ikan ke dalam wadah bersih yang dapat ditutup rapat.</p></div></div>
+    <div class="step"><span class="step-no">2</span><div><strong>Pasang stiker indikator</strong><p>Tempelkan stiker pada bagian dalam tutup kemasan, menghadap ruang udara di atas ikan. Hindari kontak langsung dengan ikan atau cairannya.</p></div></div>
+    <div class="step"><span class="step-no">3</span><div><strong>Tutup dan simpan</strong><p>Tutup kemasan dan simpan ikan dalam kondisi dingin. Jangan membiarkan ikan terlalu lama pada suhu ruang.</p></div></div>
+    <div class="step"><span class="step-no">4</span><div><strong>Amati perubahan warna</strong><p>Bandingkan warna stiker dengan panduan dalam pencahayaan yang cukup. Perhatikan perubahan dari warna awalnya.</p></div></div>
+    <div class="step"><span class="step-no">5</span><div><strong>Tentukan langkah berikutnya</strong><p>Jika warna berubah ke arah biru, hijau, atau kuning, perlakukan sebagai tanda peringatan dan periksa kondisi ikan lebih lanjut.</p></div></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>💡 Apa yang harus dilakukan?</h2>
+  <div class="action-list">
+    <div class="action"><strong>🟣 Ungu atau mendekati warna awal</strong><br>Belum menunjukkan perubahan besar pada rentang pengamatan. Tetap simpan ikan dalam suhu dingin dan periksa kondisi penyimpanannya.</div>
+    <div class="action"><strong>🌸 Merah muda (hasil uji pH 5)</strong><br>Menunjukkan respons antosianin pada kondisi lebih asam dalam larutan uji. Amati perubahan dari warna awal dan tetap periksa kondisi ikan serta penyimpanannya.</div>
+    <div class="action"><strong>🟣 Ungu (hasil uji pH 7)</strong><br>Merupakan warna yang teramati pada pH 7 dalam pengujian awal. Gunakan sebagai warna pembanding saat memantau perubahan indikator.</div>
+    <div class="action"><strong>🟢 Hijau (hasil uji pH 9)</strong><br>Menunjukkan respons antosianin pada kondisi lebih basa dalam larutan uji. Perlakukan sebagai tanda perubahan yang perlu diperhatikan, lalu periksa kondisi ikan dan penyimpanannya. Jangan menentukan kelayakan hanya dari warna.</div>
+  </div>
+  <div class="note note-green"><strong>Ingat!</strong> SENADA merupakan alat bantu deteksi awal, bukan pengganti pemeriksaan mutu dan keamanan pangan. Jangan konsumsi ikan jika berbau tidak normal, teksturnya berubah, penyimpanannya tidak terjaga, atau kamu ragu terhadap keamanannya—meskipun warna stiker belum berubah.</div>
+</section>
+
+<section class="panel">
+  <h2>💬 Ada pertanyaan atau masukan?</h2>
+  <p>Hubungi tim SENADA untuk menyampaikan kritik, saran, pertanyaan, atau melaporkan kendala penggunaan produk.</p>
+  <a class="contact" href="https://wa.me/6281330170733?text=Halo%2C%20tim%20SENADA%21%0ASaya%20dari%20%5Bnama%2Fusaha%5D.%0ASaya%20merupakan%20%5Bkonsumen%2Fpedagang%20ikan%2Flainnya%5D.%0ASaya%20ingin%20menghubungi%20tim%20SENADA%20terkait%20%5Bpertanyaan%2Fkritik%2Fsaran%2Fkendala%20penggunaan%5D.%0APesan%20saya%3A%20%5Btuliskan%20pesan%20di%20sini%5D." target="_blank" rel="noopener">💚 Hubungi SENADA melalui WhatsApp</a>
+</section>
+</main>
+<footer>🍠 SENADA — Stiker Indikator Kesegaran Pangan<br>Informasi ini merupakan panduan awal dan perlu disesuaikan dengan hasil pengujian produk.</footer>
+
+<script>
+const colorInfo = {
+ pink:{
+  label:"WARNA MERAH MUDA",title:"Warna pada pengujian pH 5",range:"Hasil pengamatan: pH 5",
+  meaning:"Pada pengujian awal SENADA, larutan uji pH 5 menghasilkan warna merah muda. Ini menunjukkan respons antosianin pada kondisi lebih asam.",
+  action:"Gunakan sebagai catatan pembanding. Amati perubahan warna dan tetap periksa kondisi serta penyimpanan ikan.",
+  dot:"dot-pink"
+ },
+ purple:{
+  label:"WARNA UNGU",title:"Warna pada pengujian pH 7",range:"Hasil pengamatan: pH 7",
+  meaning:"Pada pengujian awal SENADA, larutan uji pH 7 menghasilkan warna ungu, mendekati warna awal indikator.",
+  action:"Gunakan sebagai warna pembanding saat pemantauan. Tetap simpan ikan dalam kondisi dingin dan periksa kondisinya.",
+  dot:"dot-purple"
+ },
+ green:{
+  label:"WARNA HIJAU",title:"Warna pada pengujian pH 9",range:"Hasil pengamatan: pH 9",
+  meaning:"Pada pengujian awal SENADA, larutan uji pH 9 menghasilkan warna hijau. Ini menunjukkan respons antosianin pada kondisi lebih basa.",
+  action:"Perlakukan sebagai tanda perubahan yang perlu diperhatikan. Periksa kondisi dan penyimpanan ikan; jangan menentukan kelayakan hanya dari warna indikator.",
+  dot:"dot-green"
+ }
+}
+const buttons=document.querySelectorAll(".color-option");
+buttons.forEach(button=>{
+ button.addEventListener("click",()=>{
+  const info=colorInfo[button.dataset.color];
+  buttons.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+  document.getElementById("detailLabel").textContent=info.label;
+  document.getElementById("detailTitle").textContent=info.title;
+  document.getElementById("detailRange").textContent=info.range;
+  document.getElementById("detailMeaning").textContent=info.meaning;
+  document.getElementById("detailAction").textContent=info.action;
+  const dot=document.getElementById("detailDot");
+  dot.className="detail-dot "+info.dot;
+ });
+});
+</script>
+</body>
+</html>
